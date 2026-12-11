@@ -48,6 +48,66 @@ hr {
     margin: 18px 0;
 }
 
+.gold {
+    color: #d4b578;
+}
+
+.gruen {
+    color: #78d6a0;
+}
+
+.rot {
+    color: #ff9090;
+}
+
+.themenauswahl {
+    background: #20475f;
+    border: 1px solid #d4b578;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.thementitel {
+    color: #d4b578;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.themenbeschreibung {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+select {
+    width: 100%;
+    padding: 14px 10px;
+    background: #153a52;
+    color: #ffffff;
+    border: 1px solid #d4b578;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+option {
+    background: #153a52;
+    color: #ffffff;
+}
+
+.themeninfo {
+    color: #d4b578;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.startbutton {
+    width: 100%;
+    margin-top: 12px;
+}
+
 .statistik {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -70,18 +130,6 @@ hr {
 
 .statistik-label {
     font-size: 12px;
-}
-
-.gruen {
-    color: #78d6a0;
-}
-
-.rot {
-    color: #ff9090;
-}
-
-.gold {
-    color: #d4b578;
 }
 
 .fortschritt {
@@ -120,7 +168,6 @@ hr {
     justify-content: space-between;
     align-items: center;
     font-family: inherit;
-    transition: background 0.2s;
 }
 
 .lernkarte:hover {
@@ -180,7 +227,8 @@ button:disabled {
     cursor: default;
 }
 
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
 }
@@ -212,12 +260,25 @@ button:focus-visible {
     margin-top: 14px;
 }
 
+.kartenstatus {
+    font-size: 12px;
+    margin-top: 8px;
+    min-height: 18px;
+}
+
 .meldung {
     min-height: 24px;
     font-size: 13px;
     color: #d4b578;
     margin-top: 12px;
     line-height: 1.5;
+}
+
+.aktives-thema {
+    color: #d4b578;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
 .abschluss {
@@ -232,6 +293,10 @@ button:focus-visible {
     font-size: 12px;
     margin-top: 8px;
     line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 480px) {
@@ -289,84 +354,187 @@ button:focus-visible {
 
     <hr>
 
-    <div class="statistik">
+    <section class="themenauswahl">
 
-        <div class="statistik-box">
-            <div class="statistik-zahl gruen" id="gewusst">0</div>
-            <div class="statistik-label gruen">✓ Gewusst</div>
+        <div class="thementitel">
+            📚 Themenbereich auswählen
         </div>
 
-        <div class="statistik-box">
-            <div class="statistik-zahl rot" id="ueben">0</div>
-            <div class="statistik-label rot">✗ Noch üben</div>
+        <div class="themenbeschreibung">
+            Wähle einen zahntechnischen Themenbereich oder trainiere mit einer gemischten Auswahl an Fachbegriffen.
         </div>
 
-        <div class="statistik-box">
-            <div class="statistik-zahl gold" id="offen">10</div>
-            <div class="statistik-label gold">Offen</div>
+        <select id="themenbereich"
+                aria-label="Themenbereich auswählen"
+                onchange="themaGeaendert()">
+
+            <option value="">
+                Bitte Themenbereich auswählen
+            </option>
+
+            <option value="Alles gemischt">
+                Alles gemischt
+            </option>
+
+            <option value="Anatomie und Morphologie">
+                Anatomie und Morphologie
+            </option>
+
+            <option value="Kiefer und Funktion">
+                Kiefer und Funktion
+            </option>
+
+            <option value="Werkstoffkunde">
+                Werkstoffkunde
+            </option>
+
+            <option value="Fertigung und Verarbeitung">
+                Fertigung und Verarbeitung
+            </option>
+
+            <option value="Zahnersatz und Prothetik">
+                Zahnersatz und Prothetik
+            </option>
+
+            <option value="Digitale Zahntechnik">
+                Digitale Zahntechnik
+            </option>
+
+            <option value="Ästhetik und Farbgestaltung">
+                Ästhetik und Farbgestaltung
+            </option>
+
+            <option value="Qualitätssicherung">
+                Qualitätssicherung
+            </option>
+
+            <option value="Hygiene und Arbeitsschutz">
+                Hygiene und Arbeitsschutz
+            </option>
+
+        </select>
+
+        <div class="themeninfo" id="themeninfo">
+            Bitte wähle zunächst einen Themenbereich.
         </div>
 
-    </div>
+        <button class="button-gold startbutton"
+                id="startbutton"
+                onclick="trainingStarten()"
+                disabled>
+            ▶ Lernkarten starten
+        </button>
 
-    <div class="fortschritt">
-        <div class="fortschritt-balken" id="balken"></div>
-    </div>
+    </section>
 
-    <div class="fortschritt-text" id="fortschrittText">
-        0 von 10 Fachbegriffen bearbeitet
-    </div>
+    <section id="lernbereich" hidden>
 
-    <button class="lernkarte" id="lernkarte" onclick="karteDrehen()">
+        <div class="aktives-thema" id="aktivesThema"></div>
 
-        <div class="kategorie" id="kategorie"></div>
+        <div class="statistik">
 
-        <div class="karteninhalt" id="karteninhalt"></div>
+            <div class="statistik-box">
+                <div class="statistik-zahl gruen" id="gewusst">0</div>
+                <div class="statistik-label gruen">✓ Gewusst</div>
+            </div>
 
-        <div class="kartenhinweis" id="kartenhinweis">
-            ↻ Zum Umdrehen antippen
+            <div class="statistik-box">
+                <div class="statistik-zahl rot" id="ueben">0</div>
+                <div class="statistik-label rot">✗ Noch üben</div>
+            </div>
+
+            <div class="statistik-box">
+                <div class="statistik-zahl gold" id="offen">0</div>
+                <div class="statistik-label gold">Offen</div>
+            </div>
+
         </div>
 
-    </button>
+        <div class="fortschritt"
+             role="progressbar"
+             aria-label="Bearbeitete Fachbegriffe"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0"
+             id="fortschritt">
 
-    <div class="bewertung">
+            <div class="fortschritt-balken" id="balken"></div>
 
-        <button class="button-rot" id="buttonUeben" onclick="bewerten('ueben')">
-            ✗ Noch üben
+        </div>
+
+        <div class="fortschritt-text" id="fortschrittText"></div>
+
+        <button class="lernkarte"
+                id="lernkarte"
+                onclick="karteDrehen()">
+
+            <span class="kategorie" id="kategorie"></span>
+
+            <span class="karteninhalt" id="karteninhalt"></span>
+
+            <span class="kartenhinweis" id="kartenhinweis">
+                ↻ Zum Umdrehen antippen
+            </span>
+
         </button>
 
-        <button class="button-gruen" id="buttonGewusst" onclick="bewerten('gewusst')">
-            ✓ Gewusst
-        </button>
+        <div class="bewertung">
 
-    </div>
+            <button class="button-rot"
+                    id="buttonUeben"
+                    onclick="bewerten('ueben')">
+                ✗ Noch üben
+            </button>
 
-    <div class="kartennummer" id="kartennummer"></div>
+            <button class="button-gruen"
+                    id="buttonGewusst"
+                    onclick="bewerten('gewusst')">
+                ✓ Gewusst
+            </button>
 
-    <div class="navigation">
+        </div>
 
-        <button class="button-blau" id="zurueck" onclick="wechseln(-1)">
-            ◀ Zurück
-        </button>
+        <div class="kartennummer" id="kartennummer"></div>
 
-        <button class="button-blau" id="weiter" onclick="wechseln(1)">
-            Weiter ▶
-        </button>
+        <div class="kartenstatus" id="kartenstatus"></div>
 
-    </div>
+        <div class="navigation">
 
-    <div class="aktionen">
+            <button class="button-blau"
+                    id="zurueck"
+                    onclick="wechseln(-1)">
+                ◀ Zurück
+            </button>
 
-        <button class="button-gold" id="wiederholen" onclick="unsichereWiederholen()">
-            ↻ Unsichere wiederholen
-        </button>
+            <button class="button-blau"
+                    id="weiter"
+                    onclick="wechseln(1)">
+                Weiter ▶
+            </button>
 
-        <button class="button-blau" onclick="neuStarten()">
-            ⟳ Neu starten &amp; mischen
-        </button>
+        </div>
 
-    </div>
+        <div class="aktionen">
 
-    <div class="meldung" id="meldung" aria-live="polite"></div>
+            <button class="button-gold"
+                    id="wiederholen"
+                    onclick="unsichereWiederholen()">
+                ↻ Unsichere wiederholen
+            </button>
+
+            <button class="button-blau"
+                    onclick="neuStarten()">
+                ⟳ Neu starten &amp; mischen
+            </button>
+
+        </div>
+
+        <div class="meldung"
+             id="meldung"
+             aria-live="polite">
+        </div>
+
+    </section>
 
     <hr>
 
@@ -390,80 +558,206 @@ const fachwoerter = [
 
     {
         id: 1,
-        kategorie: "Werkstoffkunde",
-        begriff: "Zirkonoxid",
-        erklaerung: "Eine hochfeste Oxidkeramik, die unter anderem zur Herstellung von Kronen und Brücken eingesetzt wird."
-    },
-
-    {
-        id: 2,
-        kategorie: "Werkstoffkunde",
-        begriff: "Lithiumdisilikat",
-        erklaerung: "Eine Glaskeramik mit Lithiumdisilikatkristallen, die gute ästhetische und mechanische Eigenschaften für dentale Restaurationen bietet."
-    },
-
-    {
-        id: 3,
-        kategorie: "Kiefer und Funktion",
-        begriff: "Okklusion",
-        erklaerung: "Der Kontakt zwischen den Zähnen des Oberkiefers und des Unterkiefers."
-    },
-
-    {
-        id: 4,
         kategorie: "Anatomie und Morphologie",
         begriff: "Approximal",
         erklaerung: "Bezeichnung für die einem Nachbarzahn zugewandte Zahnfläche."
     },
 
     {
-        id: 5,
-        kategorie: "Fertigung und Verarbeitung",
-        begriff: "Sintern",
-        erklaerung: "Ein thermischer Prozess, bei dem pulverförmige Werkstoffe durch Teilchenverbindungen verdichtet werden, ohne vollständig aufzuschmelzen."
-    },
-
-    {
-        id: 6,
-        kategorie: "Zahnersatz und Prothetik",
-        begriff: "Monolithisch",
-        erklaerung: "Bezeichnung für eine Restauration, deren anatomischer Körper vollständig aus einem Werkstoff besteht und keine separate Verblendschicht benötigt."
-    },
-
-    {
-        id: 7,
+        id: 2,
         kategorie: "Anatomie und Morphologie",
         begriff: "Fissur",
         erklaerung: "Eine natürliche, schmale Vertiefung zwischen den Höckern eines Zahnes, insbesondere auf der Kaufläche."
     },
 
     {
+        id: 3,
+        kategorie: "Anatomie und Morphologie",
+        begriff: "Zervikal",
+        erklaerung: "Bezeichnung für eine Lage oder Richtung zum Zahnhals hin."
+    },
+
+    {
+        id: 4,
+        kategorie: "Kiefer und Funktion",
+        begriff: "Okklusion",
+        erklaerung: "Der Kontakt zwischen den Zähnen des Oberkiefers und des Unterkiefers."
+    },
+
+    {
+        id: 5,
+        kategorie: "Kiefer und Funktion",
+        begriff: "Artikulation",
+        erklaerung: "Die dynamischen Zahnkontakte bei Bewegungen des Unterkiefers."
+    },
+
+    {
+        id: 6,
+        kategorie: "Kiefer und Funktion",
+        begriff: "Protrusion",
+        erklaerung: "Die Vorwärtsbewegung des Unterkiefers gegenüber dem Oberkiefer."
+    },
+
+    {
+        id: 7,
+        kategorie: "Werkstoffkunde",
+        begriff: "Zirkonoxid",
+        erklaerung: "Eine hochfeste Oxidkeramik, die unter anderem zur Herstellung von Kronen und Brücken eingesetzt wird."
+    },
+
+    {
         id: 8,
-        kategorie: "Digitale Zahntechnik",
-        begriff: "CAD",
-        erklaerung: "Computer Aided Design. Die computergestützte Konstruktion beispielsweise von Kronen, Brücken oder anderen zahntechnischen Restaurationen."
+        kategorie: "Werkstoffkunde",
+        begriff: "Lithiumdisilikat",
+        erklaerung: "Eine Glaskeramik mit Lithiumdisilikatkristallen, die gute ästhetische und mechanische Eigenschaften für dentale Restaurationen bietet."
     },
 
     {
         id: 9,
+        kategorie: "Werkstoffkunde",
+        begriff: "Elastizitätsmodul",
+        erklaerung: "Eine Werkstoffkennzahl, die den Widerstand eines Materials gegen elastische Verformung beschreibt."
+    },
+
+    {
+        id: 10,
+        kategorie: "Fertigung und Verarbeitung",
+        begriff: "Sintern",
+        erklaerung: "Ein thermischer Prozess, bei dem pulverförmige Werkstoffe durch Teilchenverbindungen verdichtet werden, ohne vollständig aufzuschmelzen."
+    },
+
+    {
+        id: 11,
+        kategorie: "Fertigung und Verarbeitung",
+        begriff: "Kristallisation",
+        erklaerung: "Die Bildung oder Weiterentwicklung kristalliner Strukturen innerhalb eines Werkstoffs."
+    },
+
+    {
+        id: 12,
+        kategorie: "Fertigung und Verarbeitung",
+        begriff: "Politur",
+        erklaerung: "Die gezielte Oberflächenbearbeitung zur Verringerung der Rauigkeit und zur Erzeugung einer glatten Oberfläche."
+    },
+
+    {
+        id: 13,
+        kategorie: "Zahnersatz und Prothetik",
+        begriff: "Monolithisch",
+        erklaerung: "Bezeichnung für eine Restauration, deren anatomischer Körper aus einem Werkstoff besteht und keine separate Verblendschicht benötigt."
+    },
+
+    {
+        id: 14,
+        kategorie: "Zahnersatz und Prothetik",
+        begriff: "Inlay",
+        erklaerung: "Eine indirekt hergestellte Einlagefüllung, die innerhalb der Zahnhöcker liegt."
+    },
+
+    {
+        id: 15,
+        kategorie: "Zahnersatz und Prothetik",
+        begriff: "Brückenglied",
+        erklaerung: "Der Bestandteil einer Zahnbrücke, der einen fehlenden Zahn ersetzt."
+    },
+
+    {
+        id: 16,
+        kategorie: "Digitale Zahntechnik",
+        begriff: "CAD",
+        erklaerung: "Computer Aided Design. Die computergestützte Konstruktion zahntechnischer Restaurationen."
+    },
+
+    {
+        id: 17,
+        kategorie: "Digitale Zahntechnik",
+        begriff: "CAM",
+        erklaerung: "Computer Aided Manufacturing. Die computergestützte Fertigung von Werkstücken anhand digitaler Konstruktionsdaten."
+    },
+
+    {
+        id: 18,
+        kategorie: "Digitale Zahntechnik",
+        begriff: "STL",
+        erklaerung: "Ein Dateiformat zur Beschreibung dreidimensionaler Oberflächen durch ein Netz aus Dreiecken."
+    },
+
+    {
+        id: 19,
         kategorie: "Ästhetik und Farbgestaltung",
         begriff: "Transluzenz",
         erklaerung: "Die Eigenschaft eines Werkstoffs, Licht teilweise hindurchzulassen, ohne eine vollständig klare Durchsicht zu ermöglichen."
     },
 
     {
-        id: 10,
+        id: 20,
+        kategorie: "Ästhetik und Farbgestaltung",
+        begriff: "Opazität",
+        erklaerung: "Das Maß für die Lichtundurchlässigkeit beziehungsweise das Abdeckvermögen eines Werkstoffs."
+    },
+
+    {
+        id: 21,
+        kategorie: "Ästhetik und Farbgestaltung",
+        begriff: "Chroma",
+        erklaerung: "Die Buntheit einer Farbe, die bei der Zahnfarbbestimmung ihre Farbintensität beschreibt."
+    },
+
+    {
+        id: 22,
         kategorie: "Qualitätssicherung",
         begriff: "Randpassung",
         erklaerung: "Die Übereinstimmung des Restaurationsrandes mit der Präparationsgrenze des Zahnes."
+    },
+
+    {
+        id: 23,
+        kategorie: "Qualitätssicherung",
+        begriff: "Toleranz",
+        erklaerung: "Der zulässige Abweichungsbereich eines Merkmals von einem vorgegebenen Sollwert."
+    },
+
+    {
+        id: 24,
+        kategorie: "Qualitätssicherung",
+        begriff: "Endkontrolle",
+        erklaerung: "Die abschließende Überprüfung eines Werkstücks auf die Einhaltung der festgelegten Qualitätsanforderungen."
+    },
+
+    {
+        id: 25,
+        kategorie: "Hygiene und Arbeitsschutz",
+        begriff: "Desinfektion",
+        erklaerung: "Die gezielte Inaktivierung oder Reduktion von Mikroorganismen, sodass von einem behandelten Gegenstand kein relevantes Infektionsrisiko mehr ausgeht."
+    },
+
+    {
+        id: 26,
+        kategorie: "Hygiene und Arbeitsschutz",
+        begriff: "PSA",
+        erklaerung: "Persönliche Schutzausrüstung. Sie dient dem Schutz vor arbeitsbedingten Gefährdungen, beispielsweise durch Staub, Chemikalien oder mechanische Einwirkungen."
+    },
+
+    {
+        id: 27,
+        kategorie: "Hygiene und Arbeitsschutz",
+        begriff: "Kreuzkontamination",
+        erklaerung: "Die unbeabsichtigte Übertragung von Verunreinigungen oder Mikroorganismen zwischen Personen, Gegenständen oder Arbeitsbereichen."
     }
 
 ];
 
+let aktiveFachwoerter = [];
 let karten = [];
 let bewertungen = {};
 let position = 0;
 let umgedreht = false;
+let erklaerungGesehen = false;
+let aktivesThema = "";
+
+function element(id) {
+    return document.getElementById(id);
+}
 
 function mischen(liste) {
 
@@ -481,6 +775,64 @@ function mischen(liste) {
 
 }
 
+function fachwoerterFiltern(thema) {
+
+    if (thema === "Alles gemischt") {
+        return [...fachwoerter];
+    }
+
+    return fachwoerter.filter(
+        karte => karte.kategorie === thema
+    );
+
+}
+
+function themaGeaendert() {
+
+    const thema = element("themenbereich").value;
+
+    const anzahl = fachwoerterFiltern(thema).length;
+
+    element("lernbereich").hidden = true;
+
+    element("startbutton").disabled =
+        !thema || anzahl === 0;
+
+    if (!thema) {
+
+        element("themeninfo").textContent =
+            "Bitte wähle zunächst einen Themenbereich.";
+
+    } else {
+
+        element("themeninfo").textContent =
+            anzahl + " verfügbare Fachbegriffe";
+
+    }
+
+}
+
+function trainingStarten() {
+
+    const thema = element("themenbereich").value;
+
+    if (!thema) return;
+
+    aktiveFachwoerter = fachwoerterFiltern(thema);
+
+    if (aktiveFachwoerter.length === 0) return;
+
+    aktivesThema = thema;
+
+    element("aktivesThema").textContent =
+        "📚 " + aktivesThema;
+
+    element("lernbereich").hidden = false;
+
+    neuStarten();
+
+}
+
 function anzeigen() {
 
     const karte = karten[position];
@@ -488,31 +840,63 @@ function anzeigen() {
     if (!karte) return;
 
     umgedreht = false;
+    erklaerungGesehen = false;
 
-    document.getElementById("kategorie").textContent =
+    element("kategorie").textContent =
         karte.kategorie;
 
-    const inhalt = document.getElementById("karteninhalt");
+    const inhalt = element("karteninhalt");
 
     inhalt.textContent = karte.begriff;
     inhalt.classList.remove("erklaerung");
 
-    document.getElementById("kartenhinweis").textContent =
+    element("kartenhinweis").textContent =
         "↻ Zum Umdrehen antippen";
 
-    document.getElementById("kartennummer").textContent =
+    element("kartennummer").textContent =
         "Karte " + (position + 1) + " / " + karten.length;
 
-    document.getElementById("zurueck").disabled =
+    element("zurueck").disabled =
         position === 0;
 
-    document.getElementById("weiter").disabled =
+    element("weiter").disabled =
         position === karten.length - 1;
 
-    document.getElementById("buttonGewusst").disabled = true;
-    document.getElementById("buttonUeben").disabled = true;
+    element("buttonGewusst").disabled = true;
+    element("buttonUeben").disabled = true;
 
+    kartenstatusAktualisieren();
     statistikAktualisieren();
+
+}
+
+function kartenstatusAktualisieren() {
+
+    const karte = karten[position];
+
+    if (!karte) return;
+
+    const status = bewertungen[karte.id];
+    const anzeige = element("kartenstatus");
+
+    anzeige.className = "kartenstatus";
+
+    if (status === "gewusst") {
+
+        anzeige.textContent = "✓ Bereits gewusst";
+        anzeige.classList.add("gruen");
+
+    } else if (status === "ueben") {
+
+        anzeige.textContent = "✗ Noch üben";
+        anzeige.classList.add("rot");
+
+    } else {
+
+        anzeige.textContent = "Noch nicht bewertet";
+        anzeige.classList.add("gold");
+
+    }
 
 }
 
@@ -524,28 +908,33 @@ function karteDrehen() {
 
     umgedreht = !umgedreht;
 
-    const inhalt = document.getElementById("karteninhalt");
+    const inhalt = element("karteninhalt");
 
     if (umgedreht) {
+
+        erklaerungGesehen = true;
 
         inhalt.textContent = karte.erklaerung;
         inhalt.classList.add("erklaerung");
 
-        document.getElementById("kartenhinweis").textContent =
+        element("kartenhinweis").textContent =
             "↻ Zurück zum Fachbegriff";
-
-        document.getElementById("buttonGewusst").disabled = false;
-        document.getElementById("buttonUeben").disabled = false;
 
     } else {
 
         inhalt.textContent = karte.begriff;
         inhalt.classList.remove("erklaerung");
 
-        document.getElementById("kartenhinweis").textContent =
+        element("kartenhinweis").textContent =
             "↻ Zum Umdrehen antippen";
 
     }
+
+    element("buttonGewusst").disabled =
+        !erklaerungGesehen;
+
+    element("buttonUeben").disabled =
+        !erklaerungGesehen;
 
 }
 
@@ -553,11 +942,11 @@ function bewerten(status) {
 
     const karte = karten[position];
 
-    if (!karte) return;
+    if (!karte || !erklaerungGesehen) return;
 
     bewertungen[karte.id] = status;
 
-    statistikAktualisieren();
+    element("meldung").textContent = "";
 
     const naechsteOffene = karten.findIndex(
         (eintrag, index) =>
@@ -578,15 +967,45 @@ function bewerten(status) {
         position = ersteOffene;
         anzeigen();
 
-    } else if (position < karten.length - 1) {
-
-        position++;
-        anzeigen();
-
     } else {
 
-        document.getElementById("meldung").textContent =
-            "✓ Du hast diese Lernrunde abgeschlossen!";
+        kartenstatusAktualisieren();
+        statistikAktualisieren();
+
+        element("buttonGewusst").disabled = true;
+        element("buttonUeben").disabled = true;
+
+        erklaerungGesehen = false;
+
+        const werte = Object.values(bewertungen);
+
+        const gewusst = werte.filter(
+            wert => wert === "gewusst"
+        ).length;
+
+        const ueben = werte.filter(
+            wert => wert === "ueben"
+        ).length;
+
+        const offen =
+            aktiveFachwoerter.length - gewusst - ueben;
+
+        if (gewusst === aktiveFachwoerter.length) {
+
+            element("meldung").textContent =
+                "🏆 Hervorragend! Du hast alle Fachbegriffe gewusst.";
+
+        } else if (offen > 0) {
+
+            element("meldung").textContent =
+                "✓ Wiederholungsrunde abgeschlossen. Es sind noch Fachbegriffe offen.";
+
+        } else {
+
+            element("meldung").textContent =
+                "✓ Lernrunde abgeschlossen! Wiederhole jetzt gezielt deine unsicheren Fachbegriffe.";
+
+        }
 
     }
 
@@ -596,11 +1015,12 @@ function wechseln(richtung) {
 
     const neuePosition = position + richtung;
 
-    if (neuePosition >= 0 && neuePosition < karten.length) {
+    if (neuePosition >= 0 &&
+        neuePosition < karten.length) {
 
         position = neuePosition;
 
-        document.getElementById("meldung").textContent = "";
+        element("meldung").textContent = "";
 
         anzeigen();
 
@@ -620,41 +1040,49 @@ function statistikAktualisieren() {
         wert => wert === "ueben"
     ).length;
 
-    const gesamt = fachwoerter.length;
+    const gesamt = aktiveFachwoerter.length;
+
     const bearbeitet = gewusst + ueben;
+
     const offen = gesamt - bearbeitet;
 
-    document.getElementById("gewusst").textContent = gewusst;
-    document.getElementById("ueben").textContent = ueben;
-    document.getElementById("offen").textContent = offen;
+    const prozent = gesamt > 0
+        ? bearbeitet / gesamt * 100
+        : 0;
 
-    document.getElementById("balken").style.width =
-        (bearbeitet / gesamt * 100) + "%";
+    element("gewusst").textContent = gewusst;
 
-    document.getElementById("fortschrittText").textContent =
-        bearbeitet + " von " + gesamt + " Fachbegriffen bearbeitet";
+    element("ueben").textContent = ueben;
 
-    document.getElementById("wiederholen").disabled =
-        ueben === 0;
+    element("offen").textContent = offen;
 
-    if (gewusst === gesamt) {
+    element("balken").style.width =
+        prozent + "%";
 
-        document.getElementById("meldung").textContent =
-            "🏆 Hervorragend! Du hast alle Fachbegriffe gewusst.";
+    element("fortschritt").setAttribute(
+        "aria-valuenow",
+        Math.round(prozent)
+    );
 
-    }
+    element("fortschrittText").textContent =
+        bearbeitet + " von " + gesamt +
+        " Fachbegriffen bearbeitet";
+
+    element("wiederholen").disabled =
+        ueben === 0 || offen > 0;
 
 }
 
 function unsichereWiederholen() {
 
-    const unsichere = fachwoerter.filter(
+    const unsichere = aktiveFachwoerter.filter(
         karte => bewertungen[karte.id] === "ueben"
     );
 
     if (unsichere.length === 0) return;
 
     karten = mischen(unsichere);
+
     position = 0;
 
     unsichere.forEach(karte => {
@@ -665,25 +1093,33 @@ function unsichereWiederholen() {
 
     anzeigen();
 
-    document.getElementById("meldung").textContent =
-        "Wiederholungsrunde: " + karten.length + " Fachbegriffe";
+    element("meldung").textContent =
+        "Wiederholungsrunde: " +
+        karten.length + " Fachbegriffe";
 
 }
 
 function neuStarten() {
 
-    karten = mischen(fachwoerter);
+    if (aktiveFachwoerter.length === 0) return;
+
+    karten = mischen(aktiveFachwoerter);
+
     bewertungen = {};
+
     position = 0;
+
     umgedreht = false;
 
-    document.getElementById("meldung").textContent = "";
+    erklaerungGesehen = false;
+
+    element("meldung").textContent = "";
 
     anzeigen();
 
 }
 
-neuStarten();
+themaGeaendert();
 
 </script>
 
