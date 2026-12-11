@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fachworttrainer Dental</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    background: #153a52;
+    color: #ffffff;
+}
+
+.trainer {
+    max-width: 800px;
+    margin: auto;
+    padding: 18px;
+    border: 1px solid #d4b578;
+    border-radius: 12px;
+    text-align: center;
+}
+
+h1 {
+    color: #d4b578;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.untertitel {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #d4b578;
+    margin: 18px 0;
+}
+
+.statistik {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.statistik-box {
+    background: #20475f;
+    border: 1px solid #d4b578;
+    border-radius: 8px;
+    padding: 12px 4px;
+}
+
+.statistik-zahl {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.statistik-label {
+    font-size: 12px;
+}
+
+.gruen {
+    color: #78d6a0;
+}
+
+.rot {
+    color: #ff9090;
+}
+
+.gold {
+    color: #d4b578;
+}
+
+.fortschritt {
+    width: 100%;
+    height: 12px;
+    background: #20475f;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.fortschritt-balken {
+    height: 100%;
+    width: 0%;
+    background: #d4b578;
+    transition: width 0.3s;
+}
+
+.fortschritt-text {
+    font-size: 12px;
+    color: #d4b578;
+    margin-bottom: 18px;
+}
+
+.lernkarte {
+    width: 100%;
+    min-height: 260px;
+    background: #20475f;
+    color: #ffffff;
+    border: 2px solid #d4b578;
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.lernkarte:hover {
+    background: #29536c;
+}
+
+.kategorie {
+    color: #d4b578;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+.karteninhalt {
+    font-size: 28px;
+    color: #d4b578;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.karteninhalt.erklaerung {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.kartenhinweis {
+    color: #d4b578;
+    font-size: 12px;
+}
+
+.bewertung,
+.navigation,
+.aktionen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 14px 8px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.button-rot {
+    background: #a83c46;
+    color: #ffffff;
+}
+
+.button-gruen {
+    background: #29945b;
+    color: #ffffff;
+}
+
+.button-blau {
+    background: #20475f;
+    border: 1px solid #d4b578;
+    color: #d4b578;
+}
+
+.button-gold {
+    background: #d4b578;
+    color: #153a52;
+}
+
+.kartennummer {
+    color: #d4b578;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.meldung {
+    min-height: 24px;
+    font-size: 13px;
+    color: #d4b578;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.abschluss {
+    color: #d4b578;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.footer {
+    color: #ffffff;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 5px;
+    }
+
+    .trainer {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .lernkarte {
+        min-height: 250px;
+        padding: 15px;
+    }
+
+    .karteninhalt {
+        font-size: 25px;
+    }
+
+    .karteninhalt.erklaerung {
+        font-size: 16px;
+    }
+
+    button {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="trainer">
+
+    <div style="font-size:36px;">📚</div>
+
+    <h1>Fachworttrainer Dental</h1>
+
+    <div class="untertitel">
+        Dein interaktiver Lernkartentrainer
+    </div>
+
+    <div class="gold" style="font-size:13px;margin-top:8px;">
+        Lesen. Verstehen. Einprägen.
+    </div>
+
+    <hr>
+
+    <div class="statistik">
+
+        <div class="statistik-box">
+            <div class="statistik-zahl gruen" id="gewusst">0</div>
+            <div class="statistik-label gruen">✓ Gewusst</div>
+        </div>
+
+        <div class="statistik-box">
+            <div class="statistik-zahl rot" id="ueben">0</div>
+            <div class="statistik-label rot">✗ Noch üben</div>
+        </div>
+
+        <div class="statistik-box">
+            <div class="statistik-zahl gold" id="offen">10</div>
+            <div class="statistik-label gold">Offen</div>
+        </div>
+
+    </div>
+
+    <div class="fortschritt">
+        <div class="fortschritt-balken" id="balken"></div>
+    </div>
+
+    <div class="fortschritt-text" id="fortschrittText">
+        0 von 10 Fachbegriffen bearbeitet
+    </div>
+
+    <button class="lernkarte" id="lernkarte" onclick="karteDrehen()">
+
+        <div class="kategorie" id="kategorie"></div>
+
+        <div class="karteninhalt" id="karteninhalt"></div>
+
+        <div class="kartenhinweis" id="kartenhinweis">
+            ↻ Zum Umdrehen antippen
+        </div>
+
+    </button>
+
+    <div class="bewertung">
+
+        <button class="button-rot" id="buttonUeben" onclick="bewerten('ueben')">
+            ✗ Noch üben
+        </button>
+
+        <button class="button-gruen" id="buttonGewusst" onclick="bewerten('gewusst')">
+            ✓ Gewusst
+        </button>
+
+    </div>
+
+    <div class="kartennummer" id="kartennummer"></div>
+
+    <div class="navigation">
+
+        <button class="button-blau" id="zurueck" onclick="wechseln(-1)">
+            ◀ Zurück
+        </button>
+
+        <button class="button-blau" id="weiter" onclick="wechseln(1)">
+            Weiter ▶
+        </button>
+
+    </div>
+
+    <div class="aktionen">
+
+        <button class="button-gold" id="wiederholen" onclick="unsichereWiederholen()">
+            ↻ Unsichere wiederholen
+        </button>
+
+        <button class="button-blau" onclick="neuStarten()">
+            ⟳ Neu starten &amp; mischen
+        </button>
+
+    </div>
+
+    <div class="meldung" id="meldung" aria-live="polite"></div>
+
+    <hr>
+
+    <div class="abschluss">
+        Jeder Fachbegriff bringt dich weiter.
+    </div>
+
+    <div class="footer">
+        Dein Wissen. Dein Handwerk. Deine Kompetenz.
+    </div>
+
+    <div class="footer gold">
+        Lern- &amp; Prüfungsakademie Dental
+    </div>
+
+</main>
+
+<script>
+
+const fachwoerter = [
+
+    {
+        id: 1,
+        kategorie: "Werkstoffkunde",
+        begriff: "Zirkonoxid",
+        erklaerung: "Eine hochfeste Oxidkeramik, die unter anderem zur Herstellung von Kronen und Brücken eingesetzt wird."
+    },
+
+    {
+        id: 2,
+        kategorie: "Werkstoffkunde",
+        begriff: "Lithiumdisilikat",
+        erklaerung: "Eine Glaskeramik mit Lithiumdisilikatkristallen, die gute ästhetische und mechanische Eigenschaften für dentale Restaurationen bietet."
+    },
+
+    {
+        id: 3,
+        kategorie: "Kiefer und Funktion",
+        begriff: "Okklusion",
+        erklaerung: "Der Kontakt zwischen den Zähnen des Oberkiefers und des Unterkiefers."
+    },
+
+    {
+        id: 4,
+        kategorie: "Anatomie und Morphologie",
+        begriff: "Approximal",
+        erklaerung: "Bezeichnung für die einem Nachbarzahn zugewandte Zahnfläche."
+    },
+
+    {
+        id: 5,
+        kategorie: "Fertigung und Verarbeitung",
+        begriff: "Sintern",
+        erklaerung: "Ein thermischer Prozess, bei dem pulverförmige Werkstoffe durch Teilchenverbindungen verdichtet werden, ohne vollständig aufzuschmelzen."
+    },
+
+    {
+        id: 6,
+        kategorie: "Zahnersatz und Prothetik",
+        begriff: "Monolithisch",
+        erklaerung: "Bezeichnung für eine Restauration, deren anatomischer Körper vollständig aus einem Werkstoff besteht und keine separate Verblendschicht benötigt."
+    },
+
+    {
+        id: 7,
+        kategorie: "Anatomie und Morphologie",
+        begriff: "Fissur",
+        erklaerung: "Eine natürliche, schmale Vertiefung zwischen den Höckern eines Zahnes, insbesondere auf der Kaufläche."
+    },
+
+    {
+        id: 8,
+        kategorie: "Digitale Zahntechnik",
+        begriff: "CAD",
+        erklaerung: "Computer Aided Design. Die computergestützte Konstruktion beispielsweise von Kronen, Brücken oder anderen zahntechnischen Restaurationen."
+    },
+
+    {
+        id: 9,
+        kategorie: "Ästhetik und Farbgestaltung",
+        begriff: "Transluzenz",
+        erklaerung: "Die Eigenschaft eines Werkstoffs, Licht teilweise hindurchzulassen, ohne eine vollständig klare Durchsicht zu ermöglichen."
+    },
+
+    {
+        id: 10,
+        kategorie: "Qualitätssicherung",
+        begriff: "Randpassung",
+        erklaerung: "Die Übereinstimmung des Restaurationsrandes mit der Präparationsgrenze des Zahnes."
+    }
+
+];
+
+let karten = [];
+let bewertungen = {};
+let position = 0;
+let umgedreht = false;
+
+function mischen(liste) {
+
+    const kopie = [...liste];
+
+    for (let i = kopie.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+
+    }
+
+    return kopie;
+
+}
+
+function anzeigen() {
+
+    const karte = karten[position];
+
+    if (!karte) return;
+
+    umgedreht = false;
+
+    document.getElementById("kategorie").textContent =
+        karte.kategorie;
+
+    const inhalt = document.getElementById("karteninhalt");
+
+    inhalt.textContent = karte.begriff;
+    inhalt.classList.remove("erklaerung");
+
+    document.getElementById("kartenhinweis").textContent =
+        "↻ Zum Umdrehen antippen";
+
+    document.getElementById("kartennummer").textContent =
+        "Karte " + (position + 1) + " / " + karten.length;
+
+    document.getElementById("zurueck").disabled =
+        position === 0;
+
+    document.getElementById("weiter").disabled =
+        position === karten.length - 1;
+
+    document.getElementById("buttonGewusst").disabled = true;
+    document.getElementById("buttonUeben").disabled = true;
+
+    statistikAktualisieren();
+
+}
+
+function karteDrehen() {
+
+    const karte = karten[position];
+
+    if (!karte) return;
+
+    umgedreht = !umgedreht;
+
+    const inhalt = document.getElementById("karteninhalt");
+
+    if (umgedreht) {
+
+        inhalt.textContent = karte.erklaerung;
+        inhalt.classList.add("erklaerung");
+
+        document.getElementById("kartenhinweis").textContent =
+            "↻ Zurück zum Fachbegriff";
+
+        document.getElementById("buttonGewusst").disabled = false;
+        document.getElementById("buttonUeben").disabled = false;
+
+    } else {
+
+        inhalt.textContent = karte.begriff;
+        inhalt.classList.remove("erklaerung");
+
+        document.getElementById("kartenhinweis").textContent =
+            "↻ Zum Umdrehen antippen";
+
+    }
+
+}
+
+function bewerten(status) {
+
+    const karte = karten[position];
+
+    if (!karte) return;
+
+    bewertungen[karte.id] = status;
+
+    statistikAktualisieren();
+
+    const naechsteOffene = karten.findIndex(
+        (eintrag, index) =>
+            index > position && !bewertungen[eintrag.id]
+    );
+
+    const ersteOffene = karten.findIndex(
+        eintrag => !bewertungen[eintrag.id]
+    );
+
+    if (naechsteOffene !== -1) {
+
+        position = naechsteOffene;
+        anzeigen();
+
+    } else if (ersteOffene !== -1) {
+
+        position = ersteOffene;
+        anzeigen();
+
+    } else if (position < karten.length - 1) {
+
+        position++;
+        anzeigen();
+
+    } else {
+
+        document.getElementById("meldung").textContent =
+            "✓ Du hast diese Lernrunde abgeschlossen!";
+
+    }
+
+}
+
+function wechseln(richtung) {
+
+    const neuePosition = position + richtung;
+
+    if (neuePosition >= 0 && neuePosition < karten.length) {
+
+        position = neuePosition;
+
+        document.getElementById("meldung").textContent = "";
+
+        anzeigen();
+
+    }
+
+}
+
+function statistikAktualisieren() {
+
+    const werte = Object.values(bewertungen);
+
+    const gewusst = werte.filter(
+        wert => wert === "gewusst"
+    ).length;
+
+    const ueben = werte.filter(
+        wert => wert === "ueben"
+    ).length;
+
+    const gesamt = fachwoerter.length;
+    const bearbeitet = gewusst + ueben;
+    const offen = gesamt - bearbeitet;
+
+    document.getElementById("gewusst").textContent = gewusst;
+    document.getElementById("ueben").textContent = ueben;
+    document.getElementById("offen").textContent = offen;
+
+    document.getElementById("balken").style.width =
+        (bearbeitet / gesamt * 100) + "%";
+
+    document.getElementById("fortschrittText").textContent =
+        bearbeitet + " von " + gesamt + " Fachbegriffen bearbeitet";
+
+    document.getElementById("wiederholen").disabled =
+        ueben === 0;
+
+    if (gewusst === gesamt) {
+
+        document.getElementById("meldung").textContent =
+            "🏆 Hervorragend! Du hast alle Fachbegriffe gewusst.";
+
+    }
+
+}
+
+function unsichereWiederholen() {
+
+    const unsichere = fachwoerter.filter(
+        karte => bewertungen[karte.id] === "ueben"
+    );
+
+    if (unsichere.length === 0) return;
+
+    karten = mischen(unsichere);
+    position = 0;
+
+    unsichere.forEach(karte => {
+
+        delete bewertungen[karte.id];
+
+    });
+
+    anzeigen();
+
+    document.getElementById("meldung").textContent =
+        "Wiederholungsrunde: " + karten.length + " Fachbegriffe";
+
+}
+
+function neuStarten() {
+
+    karten = mischen(fachwoerter);
+    bewertungen = {};
+    position = 0;
+    umgedreht = false;
+
+    document.getElementById("meldung").textContent = "";
+
+    anzeigen();
+
+}
+
+neuStarten();
+
+</script>
+
+</body>
+</html>
