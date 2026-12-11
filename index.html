@@ -295,6 +295,12 @@ select:focus-visible {
     line-height: 1.5;
 }
 
+.datenbankinfo {
+    color: #d4b578;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
 [hidden] {
     display: none !important;
 }
@@ -352,6 +358,10 @@ select:focus-visible {
         Lesen. Verstehen. Einprägen.
     </div>
 
+    <div class="datenbankinfo" id="datenbankinfo">
+        Fachwortdatenbank wird geladen ...
+    </div>
+
     <hr>
 
     <section class="themenauswahl">
@@ -366,7 +376,8 @@ select:focus-visible {
 
         <select id="themenbereich"
                 aria-label="Themenbereich auswählen"
-                onchange="themaGeaendert()">
+                onchange="themaGeaendert()"
+                disabled>
 
             <option value="">
                 Bitte Themenbereich auswählen
@@ -552,200 +563,11 @@ select:focus-visible {
 
 </main>
 
+<!-- Zentrale Fachwortdatenbank -->
+
+<script src="./fachwoerter.js"></script>
+
 <script>
-
-const fachwoerter = [
-
-    {
-        id: 1,
-        kategorie: "Anatomie und Morphologie",
-        begriff: "Approximal",
-        erklaerung: "Bezeichnung für die einem Nachbarzahn zugewandte Zahnfläche."
-    },
-
-    {
-        id: 2,
-        kategorie: "Anatomie und Morphologie",
-        begriff: "Fissur",
-        erklaerung: "Eine natürliche, schmale Vertiefung zwischen den Höckern eines Zahnes, insbesondere auf der Kaufläche."
-    },
-
-    {
-        id: 3,
-        kategorie: "Anatomie und Morphologie",
-        begriff: "Zervikal",
-        erklaerung: "Bezeichnung für eine Lage oder Richtung zum Zahnhals hin."
-    },
-
-    {
-        id: 4,
-        kategorie: "Kiefer und Funktion",
-        begriff: "Okklusion",
-        erklaerung: "Der Kontakt zwischen den Zähnen des Oberkiefers und des Unterkiefers."
-    },
-
-    {
-        id: 5,
-        kategorie: "Kiefer und Funktion",
-        begriff: "Artikulation",
-        erklaerung: "Die dynamischen Zahnkontakte bei Bewegungen des Unterkiefers."
-    },
-
-    {
-        id: 6,
-        kategorie: "Kiefer und Funktion",
-        begriff: "Protrusion",
-        erklaerung: "Die Vorwärtsbewegung des Unterkiefers gegenüber dem Oberkiefer."
-    },
-
-    {
-        id: 7,
-        kategorie: "Werkstoffkunde",
-        begriff: "Zirkonoxid",
-        erklaerung: "Eine hochfeste Oxidkeramik, die unter anderem zur Herstellung von Kronen und Brücken eingesetzt wird."
-    },
-
-    {
-        id: 8,
-        kategorie: "Werkstoffkunde",
-        begriff: "Lithiumdisilikat",
-        erklaerung: "Eine Glaskeramik mit Lithiumdisilikatkristallen, die gute ästhetische und mechanische Eigenschaften für dentale Restaurationen bietet."
-    },
-
-    {
-        id: 9,
-        kategorie: "Werkstoffkunde",
-        begriff: "Elastizitätsmodul",
-        erklaerung: "Eine Werkstoffkennzahl, die den Widerstand eines Materials gegen elastische Verformung beschreibt."
-    },
-
-    {
-        id: 10,
-        kategorie: "Fertigung und Verarbeitung",
-        begriff: "Sintern",
-        erklaerung: "Ein thermischer Prozess, bei dem pulverförmige Werkstoffe durch Teilchenverbindungen verdichtet werden, ohne vollständig aufzuschmelzen."
-    },
-
-    {
-        id: 11,
-        kategorie: "Fertigung und Verarbeitung",
-        begriff: "Kristallisation",
-        erklaerung: "Die Bildung oder Weiterentwicklung kristalliner Strukturen innerhalb eines Werkstoffs."
-    },
-
-    {
-        id: 12,
-        kategorie: "Fertigung und Verarbeitung",
-        begriff: "Politur",
-        erklaerung: "Die gezielte Oberflächenbearbeitung zur Verringerung der Rauigkeit und zur Erzeugung einer glatten Oberfläche."
-    },
-
-    {
-        id: 13,
-        kategorie: "Zahnersatz und Prothetik",
-        begriff: "Monolithisch",
-        erklaerung: "Bezeichnung für eine Restauration, deren anatomischer Körper aus einem Werkstoff besteht und keine separate Verblendschicht benötigt."
-    },
-
-    {
-        id: 14,
-        kategorie: "Zahnersatz und Prothetik",
-        begriff: "Inlay",
-        erklaerung: "Eine indirekt hergestellte Einlagefüllung, die innerhalb der Zahnhöcker liegt."
-    },
-
-    {
-        id: 15,
-        kategorie: "Zahnersatz und Prothetik",
-        begriff: "Brückenglied",
-        erklaerung: "Der Bestandteil einer Zahnbrücke, der einen fehlenden Zahn ersetzt."
-    },
-
-    {
-        id: 16,
-        kategorie: "Digitale Zahntechnik",
-        begriff: "CAD",
-        erklaerung: "Computer Aided Design. Die computergestützte Konstruktion zahntechnischer Restaurationen."
-    },
-
-    {
-        id: 17,
-        kategorie: "Digitale Zahntechnik",
-        begriff: "CAM",
-        erklaerung: "Computer Aided Manufacturing. Die computergestützte Fertigung von Werkstücken anhand digitaler Konstruktionsdaten."
-    },
-
-    {
-        id: 18,
-        kategorie: "Digitale Zahntechnik",
-        begriff: "STL",
-        erklaerung: "Ein Dateiformat zur Beschreibung dreidimensionaler Oberflächen durch ein Netz aus Dreiecken."
-    },
-
-    {
-        id: 19,
-        kategorie: "Ästhetik und Farbgestaltung",
-        begriff: "Transluzenz",
-        erklaerung: "Die Eigenschaft eines Werkstoffs, Licht teilweise hindurchzulassen, ohne eine vollständig klare Durchsicht zu ermöglichen."
-    },
-
-    {
-        id: 20,
-        kategorie: "Ästhetik und Farbgestaltung",
-        begriff: "Opazität",
-        erklaerung: "Das Maß für die Lichtundurchlässigkeit beziehungsweise das Abdeckvermögen eines Werkstoffs."
-    },
-
-    {
-        id: 21,
-        kategorie: "Ästhetik und Farbgestaltung",
-        begriff: "Chroma",
-        erklaerung: "Die Buntheit einer Farbe, die bei der Zahnfarbbestimmung ihre Farbintensität beschreibt."
-    },
-
-    {
-        id: 22,
-        kategorie: "Qualitätssicherung",
-        begriff: "Randpassung",
-        erklaerung: "Die Übereinstimmung des Restaurationsrandes mit der Präparationsgrenze des Zahnes."
-    },
-
-    {
-        id: 23,
-        kategorie: "Qualitätssicherung",
-        begriff: "Toleranz",
-        erklaerung: "Der zulässige Abweichungsbereich eines Merkmals von einem vorgegebenen Sollwert."
-    },
-
-    {
-        id: 24,
-        kategorie: "Qualitätssicherung",
-        begriff: "Endkontrolle",
-        erklaerung: "Die abschließende Überprüfung eines Werkstücks auf die Einhaltung der festgelegten Qualitätsanforderungen."
-    },
-
-    {
-        id: 25,
-        kategorie: "Hygiene und Arbeitsschutz",
-        begriff: "Desinfektion",
-        erklaerung: "Die gezielte Inaktivierung oder Reduktion von Mikroorganismen, sodass von einem behandelten Gegenstand kein relevantes Infektionsrisiko mehr ausgeht."
-    },
-
-    {
-        id: 26,
-        kategorie: "Hygiene und Arbeitsschutz",
-        begriff: "PSA",
-        erklaerung: "Persönliche Schutzausrüstung. Sie dient dem Schutz vor arbeitsbedingten Gefährdungen, beispielsweise durch Staub, Chemikalien oder mechanische Einwirkungen."
-    },
-
-    {
-        id: 27,
-        kategorie: "Hygiene und Arbeitsschutz",
-        begriff: "Kreuzkontamination",
-        erklaerung: "Die unbeabsichtigte Übertragung von Verunreinigungen oder Mikroorganismen zwischen Personen, Gegenständen oder Arbeitsbereichen."
-    }
-
-];
 
 let aktiveFachwoerter = [];
 let karten = [];
@@ -756,7 +578,46 @@ let erklaerungGesehen = false;
 let aktivesThema = "";
 
 function element(id) {
+
     return document.getElementById(id);
+
+}
+
+function datenbankPruefen() {
+
+    if (
+        typeof fachwoerter === "undefined" ||
+        !Array.isArray(fachwoerter) ||
+        fachwoerter.length === 0
+    ) {
+
+        element("datenbankinfo").textContent =
+            "Die Fachwortdatenbank konnte nicht geladen werden.";
+
+        element("datenbankinfo").style.color =
+            "#ff9090";
+
+        element("themeninfo").textContent =
+            "Bitte lade die Seite erneut.";
+
+        return;
+
+    }
+
+    const kategorien = new Set(
+        fachwoerter.map(karte => karte.kategorie)
+    );
+
+    element("datenbankinfo").textContent =
+        fachwoerter.length +
+        " Fachbegriffe · " +
+        kategorien.size +
+        " Themenbereiche";
+
+    element("themenbereich").disabled = false;
+
+    themaGeaendert();
+
 }
 
 function mischen(liste) {
@@ -765,9 +626,12 @@ function mischen(liste) {
 
     for (let i = kopie.length - 1; i > 0; i--) {
 
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
 
-        [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+        [kopie[i], kopie[j]] =
+            [kopie[j], kopie[i]];
 
     }
 
@@ -778,7 +642,9 @@ function mischen(liste) {
 function fachwoerterFiltern(thema) {
 
     if (thema === "Alles gemischt") {
+
         return [...fachwoerter];
+
     }
 
     return fachwoerter.filter(
@@ -848,13 +714,17 @@ function anzeigen() {
     const inhalt = element("karteninhalt");
 
     inhalt.textContent = karte.begriff;
+
     inhalt.classList.remove("erklaerung");
 
     element("kartenhinweis").textContent =
         "↻ Zum Umdrehen antippen";
 
     element("kartennummer").textContent =
-        "Karte " + (position + 1) + " / " + karten.length;
+        "Karte " +
+        (position + 1) +
+        " / " +
+        karten.length;
 
     element("zurueck").disabled =
         position === 0;
@@ -863,9 +733,11 @@ function anzeigen() {
         position === karten.length - 1;
 
     element("buttonGewusst").disabled = true;
+
     element("buttonUeben").disabled = true;
 
     kartenstatusAktualisieren();
+
     statistikAktualisieren();
 
 }
@@ -877,23 +749,30 @@ function kartenstatusAktualisieren() {
     if (!karte) return;
 
     const status = bewertungen[karte.id];
+
     const anzeige = element("kartenstatus");
 
     anzeige.className = "kartenstatus";
 
     if (status === "gewusst") {
 
-        anzeige.textContent = "✓ Bereits gewusst";
+        anzeige.textContent =
+            "✓ Bereits gewusst";
+
         anzeige.classList.add("gruen");
 
     } else if (status === "ueben") {
 
-        anzeige.textContent = "✗ Noch üben";
+        anzeige.textContent =
+            "✗ Noch üben";
+
         anzeige.classList.add("rot");
 
     } else {
 
-        anzeige.textContent = "Noch nicht bewertet";
+        anzeige.textContent =
+            "Noch nicht bewertet";
+
         anzeige.classList.add("gold");
 
     }
@@ -914,7 +793,9 @@ function karteDrehen() {
 
         erklaerungGesehen = true;
 
-        inhalt.textContent = karte.erklaerung;
+        inhalt.textContent =
+            karte.erklaerung;
+
         inhalt.classList.add("erklaerung");
 
         element("kartenhinweis").textContent =
@@ -922,7 +803,9 @@ function karteDrehen() {
 
     } else {
 
-        inhalt.textContent = karte.begriff;
+        inhalt.textContent =
+            karte.begriff;
+
         inhalt.classList.remove("erklaerung");
 
         element("kartenhinweis").textContent =
@@ -950,7 +833,8 @@ function bewerten(status) {
 
     const naechsteOffene = karten.findIndex(
         (eintrag, index) =>
-            index > position && !bewertungen[eintrag.id]
+            index > position &&
+            !bewertungen[eintrag.id]
     );
 
     const ersteOffene = karten.findIndex(
@@ -960,19 +844,23 @@ function bewerten(status) {
     if (naechsteOffene !== -1) {
 
         position = naechsteOffene;
+
         anzeigen();
 
     } else if (ersteOffene !== -1) {
 
         position = ersteOffene;
+
         anzeigen();
 
     } else {
 
         kartenstatusAktualisieren();
+
         statistikAktualisieren();
 
         element("buttonGewusst").disabled = true;
+
         element("buttonUeben").disabled = true;
 
         erklaerungGesehen = false;
@@ -988,7 +876,9 @@ function bewerten(status) {
         ).length;
 
         const offen =
-            aktiveFachwoerter.length - gewusst - ueben;
+            aktiveFachwoerter.length -
+            gewusst -
+            ueben;
 
         if (gewusst === aktiveFachwoerter.length) {
 
@@ -1015,8 +905,10 @@ function wechseln(richtung) {
 
     const neuePosition = position + richtung;
 
-    if (neuePosition >= 0 &&
-        neuePosition < karten.length) {
+    if (
+        neuePosition >= 0 &&
+        neuePosition < karten.length
+    ) {
 
         position = neuePosition;
 
@@ -1065,7 +957,9 @@ function statistikAktualisieren() {
     );
 
     element("fortschrittText").textContent =
-        bearbeitet + " von " + gesamt +
+        bearbeitet +
+        " von " +
+        gesamt +
         " Fachbegriffen bearbeitet";
 
     element("wiederholen").disabled =
@@ -1095,7 +989,8 @@ function unsichereWiederholen() {
 
     element("meldung").textContent =
         "Wiederholungsrunde: " +
-        karten.length + " Fachbegriffe";
+        karten.length +
+        " Fachbegriffe";
 
 }
 
@@ -1119,7 +1014,7 @@ function neuStarten() {
 
 }
 
-themaGeaendert();
+datenbankPruefen();
 
 </script>
 
