@@ -338,6 +338,15 @@ select:focus-visible {
 
 }
 
+#stufenauswahl { border:0; border-top:1px solid #d4b578; padding:14px 0 0; margin:18px 0 0; min-width:0; }
+#stufenauswahl legend { color:#d4b578; font-weight:bold; padding:0 6px; }
+.stufenraster { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.stufe { color:white; border:2px solid transparent; overflow-wrap:anywhere; padding:10px 5px; }
+.stufe0 { background:#217747; } .stufe1 { background:#2866a0; } .stufe2 { background:#995b16; } .stufe3 { background:#b49a60; color:#153a52; }
+.stufe4 { grid-column:1/-1; background:#153a52; border-color:#d4b578; }
+.stufe[aria-pressed="true"] { outline:2px solid white; outline-offset:2px; }
+.stufe[aria-pressed="true"]::before { content:"✓ "; }
+.stufenanzahl { display:block; font-size:12px; font-weight:normal; margin-top:4px; }
 </style>
 
 </head>
@@ -387,43 +396,18 @@ select:focus-visible {
                 Alles gemischt
             </option>
 
-            <option value="Anatomie und Morphologie">
-                Anatomie und Morphologie
-            </option>
-
-            <option value="Kiefer und Funktion">
-                Kiefer und Funktion
-            </option>
-
-            <option value="Werkstoffkunde">
-                Werkstoffkunde
-            </option>
-
-            <option value="Fertigung und Verarbeitung">
-                Fertigung und Verarbeitung
-            </option>
-
-            <option value="Zahnersatz und Prothetik">
-                Zahnersatz und Prothetik
-            </option>
-
-            <option value="Digitale Zahntechnik">
-                Digitale Zahntechnik
-            </option>
-
-            <option value="Ästhetik und Farbgestaltung">
-                Ästhetik und Farbgestaltung
-            </option>
-
-            <option value="Qualitätssicherung">
-                Qualitätssicherung
-            </option>
-
-            <option value="Hygiene und Arbeitsschutz">
-                Hygiene und Arbeitsschutz
-            </option>
-
         </select>
+
+        <fieldset id="stufenauswahl" hidden>
+            <legend>Schwierigkeitsgrad auswählen</legend>
+            <div class="stufenraster">
+                <button type="button" class="stufe stufe0" data-stufe="Grundlage" aria-pressed="false" onclick="stufeWaehlen(this.dataset.stufe)">Grundlage<span class="stufenanzahl"></span></button>
+                <button type="button" class="stufe stufe1" data-stufe="Aufbau" aria-pressed="false" onclick="stufeWaehlen(this.dataset.stufe)">Aufbau<span class="stufenanzahl"></span></button>
+                <button type="button" class="stufe stufe2" data-stufe="Vertiefung" aria-pressed="false" onclick="stufeWaehlen(this.dataset.stufe)">Vertiefung<span class="stufenanzahl"></span></button>
+                <button type="button" class="stufe stufe3" data-stufe="Meisterhaft" aria-pressed="false" onclick="stufeWaehlen(this.dataset.stufe)">Meisterhaft<span class="stufenanzahl"></span></button>
+                <button type="button" class="stufe stufe4" data-stufe="Alle Schwierigkeitsgrade gemischt" aria-pressed="false" onclick="stufeWaehlen(this.dataset.stufe)">Alle Schwierigkeitsgrade gemischt<span class="stufenanzahl"></span></button>
+            </div>
+        </fieldset>
 
         <div class="themeninfo" id="themeninfo">
             Bitte wähle zunächst einen Themenbereich.
@@ -576,6 +560,8 @@ let position = 0;
 let umgedreht = false;
 let erklaerungGesehen = false;
 let aktivesThema = "";
+let stufe = "";
+const gemischt = "Alle Schwierigkeitsgrade gemischt";
 
 function element(id) {
 
@@ -614,6 +600,12 @@ function datenbankPruefen() {
         kategorien.size +
         " Themenbereiche";
 
+    for (const kategorie of kategorien) {
+        const option = document.createElement("option");
+        option.value = kategorie;
+        option.textContent = kategorie;
+        element("themenbereich").appendChild(option);
+    }
     element("themenbereich").disabled = false;
 
     themaGeaendert();
@@ -639,64 +631,47 @@ function mischen(liste) {
 
 }
 
-function fachwoerterFiltern(thema) {
-
-    if (thema === "Alles gemischt") {
-
-        return [...fachwoerter];
-
-    }
-
-    return fachwoerter.filter(
-        karte => karte.kategorie === thema
+function fachwoerterFiltern(thema, niveau = stufe) {
+    return fachwoerter.filter(karte =>
+        (thema === "Alles gemischt" || karte.kategorie === thema) &&
+        (niveau === gemischt || karte.schwierigkeit === niveau)
     );
-
 }
 
 function themaGeaendert() {
+    stufe = "";
+    auswahlAktualisieren();
+}
 
+function stufeWaehlen(niveau) {
+    stufe = niveau;
+    auswahlAktualisieren();
+}
+
+function auswahlAktualisieren() {
     const thema = element("themenbereich").value;
-
-    const anzahl = fachwoerterFiltern(thema).length;
-
     element("lernbereich").hidden = true;
-
-    element("startbutton").disabled =
-        !thema || anzahl === 0;
-
-    if (!thema) {
-
-        element("themeninfo").textContent =
-            "Bitte wähle zunächst einen Themenbereich.";
-
-    } else {
-
-        element("themeninfo").textContent =
-            anzahl + " verfügbare Fachbegriffe";
-
+    element("stufenauswahl").hidden = !thema;
+    for (const button of document.querySelectorAll(".stufe")) {
+        const anzahl = fachwoerterFiltern(thema, button.dataset.stufe).length;
+        button.querySelector(".stufenanzahl").textContent = anzahl + " Fachbegriffe";
+        button.disabled = !thema || anzahl === 0;
+        button.setAttribute("aria-pressed", String(stufe === button.dataset.stufe));
     }
-
+    const anzahl = stufe ? fachwoerterFiltern(thema).length : 0;
+    element("startbutton").disabled = !thema || !stufe || anzahl === 0;
+    element("themeninfo").textContent = !thema ? "Bitte wähle zunächst einen Themenbereich." : !stufe ? "Bitte wähle einen Schwierigkeitsgrad." : anzahl + " verfügbare Fachbegriffe";
 }
 
 function trainingStarten() {
-
     const thema = element("themenbereich").value;
-
-    if (!thema) return;
-
+    if (!thema || !stufe) return;
     aktiveFachwoerter = fachwoerterFiltern(thema);
-
     if (aktiveFachwoerter.length === 0) return;
-
     aktivesThema = thema;
-
-    element("aktivesThema").textContent =
-        "📚 " + aktivesThema;
-
+    element("aktivesThema").textContent = "📚 " + thema + " · " + stufe;
     element("lernbereich").hidden = false;
-
     neuStarten();
-
 }
 
 function anzeigen() {
@@ -709,7 +684,7 @@ function anzeigen() {
     erklaerungGesehen = false;
 
     element("kategorie").textContent =
-        karte.kategorie;
+        karte.kategorie + " · " + (karte.schwierigkeit || "");
 
     const inhalt = element("karteninhalt");
 
