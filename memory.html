@@ -395,6 +395,20 @@ select:focus-visible {
 .stufe[aria-pressed="true"] { outline:2px solid white; outline-offset:2px; }
 .stufe[aria-pressed="true"]::before { content:"✓ "; }
 .stufenanzahl { display:block; font-size:12px; font-weight:normal; margin-top:4px; }
+
+/* Mobile Ruecknavigation */
+.ruecknavigation { display: grid; gap: 10px; margin: 20px 0 0; }
+.ruecknavigation a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px; border: 1px solid #d4b578; border-radius: 8px; background: #20475f; color: #d4b578; font-size: 15px; font-weight: bold; text-decoration: none; overflow-wrap: anywhere; }
+.ruecknavigation a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .trainer { padding: 10px; }
+  .themenauswahl { padding: 10px; }
+  .statistik { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .statistik-box { min-width: 0; overflow-wrap: anywhere; }
+  .memorykarte.erklaerung { font-size: 13px; }
+  .aktionen, .navigation, .bewertung { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  button { overflow-wrap: anywhere; }
+}
 </style>
 
 </head>
@@ -654,6 +668,10 @@ select:focus-visible {
         Lern- &amp; Prüfungsakademie Dental
 
     </div>
+
+    <nav class="ruecknavigation" aria-label="Rücknavigation">
+        <a href="https://azubis-lernen.clappia.com/app/TDS258125" target="_top">← Zurück zum Fachworttrainer</a>
+    </nav>
 
 </main>
 
